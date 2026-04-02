@@ -1,0 +1,126 @@
+/* ================================================
+   CONTAINER.CSS — Mise en page & grilles
+   BasketPro
+   ================================================ */
+
+/* ── Conteneur centré ── */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 3rem;
+  padding-right: 3rem;
+}
+
+.container--narrow {
+  max-width: 1000px;
+}
+
+.container--wide {
+  max-width: 1440px;
+}
+
+/* ── Grille des cartes catégories ── */
+.grid-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.4rem;
+}
+
+/* ── Layout hero (2 colonnes) ── */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+/* ── Layout signup (2 colonnes) ── */
+.signup-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+}
+
+/* ── Layout footer ── */
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* ── Layout toggles (3 colonnes égales) ── */
+.toggles {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0.55rem;
+}
+
+/* ── Colonne flex générique ── */
+.flex-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.flex-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+/* ── Espacements de section ── */
+.section-pad {
+  padding-top: 6rem;
+  padding-bottom: 6rem;
+}
+
+/* ════════════════════════════════
+   RESPONSIVE — tablette / mobile
+   ════════════════════════════════ */
+
+@media (max-width: 1024px) {
+  .container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+
+  .signup-inner {
+    gap: 3rem;
+  }
+}
+
+@media (max-width: 900px) {
+  /* Hero : 1 colonne */
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  /* Cards : 1 colonne */
+  .grid-cards {
+    grid-template-columns: 1fr;
+  }
+
+  /* Signup : 1 colonne */
+  .signup-inner {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  /* Footer : colonne centrée */
+  .footer-inner {
+    flex-direction: column;
+    gap: 0.4rem;
+    text-align: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding-left: 1.2rem;
+    padding-right: 1.2rem;
+  }
+
+  .toggles {
+    grid-template-columns: 1fr;
+  }
+}

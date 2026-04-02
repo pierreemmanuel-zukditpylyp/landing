@@ -1,0 +1,488 @@
+/* ================================================
+   STYLE.CSS — Design visuel
+   BasketPro
+   ================================================ */
+
+/* ── Variables de design ── */
+:root {
+  --cream:   #F7F4EF;
+  --dark:    #1A1A2E;
+  --navy:    #16213E;
+  --accent:  #00B4D8;
+  --accent2: #48CAE4;
+  --lime:    #B5E48C;
+  --muted:   #6B7280;
+  --border:  #E5E0D8;
+
+  --font-title: 'Syne', sans-serif;
+  --font-body:  'Inter', sans-serif;
+}
+
+/* ── Reset de base ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--cream);
+  color: var(--dark);
+  overflow-x: hidden;
+}
+
+/* ════════════════════════════════
+   HERO
+   ════════════════════════════════ */
+
+.hero {
+  min-height: 100vh;
+  background: var(--dark);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Ballon watermark décoratif */
+.hero::before {
+  content: '🏀';
+  position: absolute;
+  font-size: 36vw;
+  right: -2vw;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0.05;
+  pointer-events: none;
+  line-height: 1;
+}
+
+.hero-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 6rem 3rem 6rem 6rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* Badge */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(0, 180, 216, 0.15);
+  border: 1px solid rgba(0, 180, 216, 0.3);
+  color: var(--accent2);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.4rem 0.9rem;
+  border-radius: 100px;
+  margin-bottom: 2rem;
+  width: fit-content;
+}
+
+/* Titre hero */
+.hero h1 {
+  font-family: var(--font-title);
+  font-weight: 800;
+  font-size: clamp(3.5rem, 6vw, 6rem);
+  line-height: 0.95;
+  color: #fff;
+  margin-bottom: 1.6rem;
+}
+
+.hero h1 .c1 { color: var(--accent); }
+.hero h1 .c2 { color: var(--lime); display: block; }
+
+/* Description hero */
+.hero-desc {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 1.05rem;
+  line-height: 1.75;
+  max-width: 400px;
+  margin-bottom: 2.8rem;
+}
+
+/* Boutons hero */
+.hero-btns {
+  display: flex;
+  gap: 1rem;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.85rem 2rem;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  border: none;
+  font-family: var(--font-body);
+}
+
+.btn-fill {
+  background: var(--accent);
+  color: var(--dark);
+}
+.btn-fill:hover {
+  background: var(--accent2);
+  transform: translateY(-2px);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+.btn-ghost:hover {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* Colonne droite hero — stats */
+.hero-right {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem;
+  position: relative;
+  z-index: 1;
+}
+
+.stats {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+  max-width: 290px;
+}
+
+.stat {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 1.3rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.stat-ico {
+  width: 42px;
+  height: 42px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.ico-a { background: rgba(255, 140, 0, 0.15); }
+.ico-b { background: rgba(0, 180, 216, 0.15); }
+.ico-c { background: rgba(181, 228, 140, 0.15); }
+
+.stat-n {
+  font-family: var(--font-title);
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1;
+}
+
+.stat-l {
+  font-size: 0.76rem;
+  color: rgba(255, 255, 255, 0.38);
+  margin-top: 2px;
+}
+
+/* ════════════════════════════════
+   DIVIDER
+   ════════════════════════════════ */
+
+.divider {
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--lime), var(--accent));
+}
+
+/* ════════════════════════════════
+   SECTION CATÉGORIES
+   ════════════════════════════════ */
+
+.cats {
+  background: var(--cream);
+  padding: 6rem 0;
+}
+
+.cats-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 3rem;
+}
+
+.cats-top h2 {
+  font-family: var(--font-title);
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 800;
+  line-height: 1.1;
+}
+.cats-top h2 span { color: var(--accent); }
+
+.cats-top p {
+  color: var(--muted);
+  font-size: 0.88rem;
+  text-align: right;
+  max-width: 180px;
+}
+
+/* ── Carte catégorie ── */
+.card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+.card-img {
+  position: relative;
+  height: 195px;
+  overflow: hidden;
+}
+
+.card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.card:hover .card-img img {
+  transform: scale(1.06);
+}
+
+/* Pastille de catégorie */
+.pill {
+  position: absolute;
+  top: 0.9rem;
+  left: 0.9rem;
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.28rem 0.7rem;
+  border-radius: 100px;
+}
+
+.p-orange { background: #FF6B35; }
+.p-purple { background: #6C63FF; }
+.p-teal   { background: #0D9488; }
+
+.card-body {
+  padding: 1.5rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-body h3 {
+  font-family: var(--font-title);
+  font-size: 1.45rem;
+  font-weight: 800;
+  margin-bottom: 0.45rem;
+}
+
+.card-body p {
+  font-size: 0.86rem;
+  color: var(--muted);
+  line-height: 1.6;
+  flex: 1;
+}
+
+.card-link {
+  margin-top: 1.1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.card-link svg {
+  transition: transform 0.2s ease;
+}
+
+.card:hover .card-link svg {
+  transform: translateX(4px);
+}
+
+/* ════════════════════════════════
+   SECTION INSCRIPTION
+   ════════════════════════════════ */
+
+.signup {
+  background: var(--navy);
+  padding: 6rem 0;
+}
+
+.signup-l h2 {
+  font-family: var(--font-title);
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+}
+
+.signup-l h2 em {
+  font-style: normal;
+  color: var(--lime);
+}
+
+.signup-l p {
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 0.93rem;
+  line-height: 1.7;
+}
+
+/* Formulaire */
+.signup-r {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+}
+
+.flabel {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.38);
+  margin-bottom: 0.35rem;
+}
+
+.finput {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 0.85rem 1rem;
+  color: #fff;
+  font-size: 0.93rem;
+  font-family: var(--font-body);
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.finput::placeholder {
+  color: rgba(255, 255, 255, 0.22);
+}
+
+.finput:focus {
+  border-color: var(--accent);
+}
+
+/* Boutons toggle d'intérêt */
+.tog {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 0.75rem 0.4rem;
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 0.8rem;
+  font-family: var(--font-body);
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+
+.tog:hover,
+.tog.on {
+  background: rgba(0, 180, 216, 0.15);
+  border-color: var(--accent);
+  color: var(--accent2);
+}
+
+/* Bouton de soumission */
+.submit {
+  background: var(--accent);
+  color: var(--dark);
+  font-weight: 700;
+  font-size: 0.97rem;
+  padding: 0.95rem;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-title);
+  letter-spacing: 0.03em;
+  transition: all 0.2s ease;
+}
+
+.submit:hover {
+  background: var(--accent2);
+  transform: translateY(-2px);
+}
+
+/* ════════════════════════════════
+   FOOTER
+   ════════════════════════════════ */
+
+footer {
+  background: #0D0D1A;
+  padding: 1.5rem 0;
+}
+
+.flogo {
+  font-family: var(--font-title);
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: #fff;
+}
+
+.flogo span { color: var(--lime); }
+
+footer small {
+  font-size: 0.76rem;
+  color: rgba(255, 255, 255, 0.22);
+}
+
+/* ════════════════════════════════
+   RESPONSIVE
+   ════════════════════════════════ */
+
+@media (max-width: 900px) {
+  .hero-right    { display: none; }
+  .hero-left     { padding: 5rem 2rem 4rem; }
+
+  .cats          { padding: 4rem 0; }
+  .cats-top      { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+  .cats-top p    { text-align: left; }
+
+  .signup        { padding: 4rem 0; }
+}
